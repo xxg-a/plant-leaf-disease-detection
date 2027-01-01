@@ -1,0 +1,8 @@
+.workbuddy/
+PlantVillage/
+__pycache__/
+*.pyc
+data_root.txt
+*.bak
+docs/_preview.pdf
+docs/_page*.png

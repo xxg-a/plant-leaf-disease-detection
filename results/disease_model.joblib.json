@@ -1,0 +1,14 @@
+{
+  "model_path": "C:\\Users\\62589\\Desktop\\课设\\a\\results\\disease_model.joblib",
+  "data_root": "C:\\Users\\62589\\Desktop\\PlantVillage",
+  "split": "train",
+  "samples": 4606,
+  "skipped": 0,
+  "class_counts": {
+    "early_blight": 600,
+    "healthy": 3406,
+    "late_blight": 600
+  },
+  "validation_report": "              precision    recall  f1-score   support\n\nearly_blight      0.863     0.842     0.852       120\n     healthy      0.958     0.996     0.976       682\n late_blight      0.854     0.683     0.759       120\n\n    accuracy                          0.935       922\n   macro avg      0.892     0.840     0.863       922\nweighted avg      0.932     0.935     0.932       922\n",
+  "features": "leaf HSV histograms + Lab statistics + texture + lesion shape/color"
+}

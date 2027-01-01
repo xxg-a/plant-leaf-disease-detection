@@ -1,0 +1,77 @@
+植物叶片病害分析系统 - 使用说明
+
+一、系统要求
+1. Windows 10/11
+2. Python 3.8 或更高版本
+3. 需要安装依赖包
+
+二、首次安装依赖
+在项目文件夹中打开 CMD 或 PyCharm Terminal，运行：
+python -m pip install -r requirements.txt
+
+三、打开图形界面
+方法1：双击 start_gui.bat
+方法2：在项目目录运行：
+python main.py
+方法3：运行：
+python src/gui_app.py
+
+界面功能：
+1. 打开图片：选择一张叶片图片进行分析。
+2. 方法：选择 hsv、lab、rgb 或 kmeans 病斑分割方法。
+3. 加载病害模型：加载 results 目录中已经训练好的模型。
+4. 训练病害模型：选择数据集后进行训练。
+5. 保存标注图：导出带有病斑框和识别结果的图片。
+
+四、数据集路径
+本分享包不包含 PlantVillage 数据集。
+如果只使用已经训练好的模型识别图片，不需要数据集。
+如果需要训练或批量评估，请准备数据集，目录结构如下：
+
+PlantVillage\
+  train\
+    类别1\
+    类别2\
+  val\
+    类别1\
+    类别2\
+
+配置方法（任选一种）：
+1. 把 data_root.txt.example 重命名为 data_root.txt，并填写数据集根目录。
+2. 修改 config.py 中的 DEFAULT_DATA_ROOT。
+3. 运行时通过 --data 参数指定。
+
+五、训练模型
+python main.py --train-classifier --per-class 0
+
+说明：
+--per-class 0 表示使用全部训练图片。
+模型保存到：
+results\disease_model.joblib
+
+六、评估模型
+python main.py --evaluate-classifier --split val --per-class 100
+
+评估报告保存到：
+results\disease_model.joblib.validation.json
+
+七、识别单张图片
+python main.py --image "D:\images\leaf.jpg" --classify --save "results\result.png"
+
+八、批量识别
+python main.py --split val --batch 2 --classify --csv "results\batch.csv" --save-dir "results\annotated"
+
+九、检查环境
+双击 check_env.bat，或运行：
+python check_env.py --deep --classify
+
+十、PyCharm 运行
+1. 用 PyCharm 打开本项目文件夹。
+2. 解释器选择安装了依赖的 Python。
+3. 右键 main.py，选择 Run 'main'，即可打开 GUI。
+4. 如果导入显示红色，执行 File -> Invalidate Caches -> Invalidate and Restart。
+
+十一、当前模型说明
+分享包内已经包含一个使用 PlantVillage 数据训练好的病害分类模型。
+当前模型使用 4,606 张训练图片，独立验证集准确率约为 94.3%。
+模型主要用于健康、早疫病、晚疫病三类识别，实际效果会受到图片质量和拍摄条件影响。

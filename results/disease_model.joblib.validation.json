@@ -1,0 +1,31 @@
+{
+  "model_path": "results/disease_model.joblib",
+  "data_root": "PlantVillage",
+  "split": "val",
+  "samples": 1453,
+  "skipped": 0,
+  "accuracy": 0.9476944253269098,
+  "labels": [
+    "early_blight",
+    "healthy",
+    "late_blight"
+  ],
+  "confusion_matrix": [
+    [
+      164,
+      15,
+      21
+    ],
+    [
+      1,
+      1046,
+      6
+    ],
+    [
+      8,
+      25,
+      167
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\nearly_blight      0.948     0.820     0.879       200\n     healthy      0.963     0.993     0.978      1053\n late_blight      0.861     0.835     0.848       200\n\n    accuracy                          0.948      1453\n   macro avg      0.924     0.883     0.902      1453\nweighted avg      0.947     0.948     0.947      1453\n"
+}
